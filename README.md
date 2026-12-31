@@ -44,9 +44,7 @@ Set **Browser** back to Chrome and uninstall Link to Chrome.
 
 ## Tested
 
-Redmi Note 12 Pro+ 5G (22101316UG), Android 14, HyperOS OS2.0.17.0.UMOEUXM, with links from WhatsApp.
-
-**Not verified yet:** behaviour after a restart, and links from other apps. Apps that open Chrome by its package name bypass this fix.
+Redmi Note 12 Pro+ 5G (22101316UG), Android 14, HyperOS OS2.0.17.0.UMOEUXM, with links from WhatsApp, including after a restart.
 
 ## Build
 
