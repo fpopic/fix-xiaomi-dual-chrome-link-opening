@@ -21,7 +21,7 @@ HyperOS can install a second Chrome in the Dual apps space (Android user 999), e
 
 The first time, HyperOS may show an "Open with" window with the dual Chrome (small orange badge) and Link to Chrome. Tick **Remember my choice** and tap **Link to Chrome**. After that, links open directly.
 
-<img src="docs/open-with.png" width="406" alt="Open with window showing Chrome with an orange dual-app badge, Link to Chrome, and Remember my choice ticked">
+<img src="docs/open-with.png" width="467" alt="Open with window showing Chrome with an orange dual-app badge, Link to Chrome, and Remember my choice ticked">
 
 The app has no permissions and no internet access, and it stores nothing. It needs no root, Shizuku or debugging. All of its code is in [Forward.java](src/app/linkfix/Forward.java).
 
