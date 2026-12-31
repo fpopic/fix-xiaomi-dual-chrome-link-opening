@@ -48,8 +48,12 @@ Redmi Note 12 Pro+ 5G (22101316UG), Android 14, HyperOS OS2.0.17.0.UMOEUXM, with
 
 ## Build
 
-[build.sh](build.sh) needs a JDK and the Android SDK (a platform and build-tools). **The script has not been run yet.** It signs with a new local key, so uninstall the prebuilt app before installing your own build.
+GitHub Actions builds the APK on every push to `main`. To get it, open the **Actions** tab, choose the latest **Build APK** run and download **link-to-chrome** under **Artifacts** (a zip file with the APK inside). You can also start a build there with **Run workflow**.
+
+To build locally, you need a JDK and the Android SDK (a platform and build-tools):
 
 ```bash
 ANDROID_HOME=/path/to/sdk ./build.sh
 ```
+
+**Signatures differ:** each GitHub build is signed with a new throwaway key, so it can't update an installed copy. Uninstall Link to Chrome first, then install the new build and set it as the default browser again. The [link-to-chrome.apk](link-to-chrome.apk) in this repo was built separately, so its checksum differs too.
