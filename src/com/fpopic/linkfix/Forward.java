@@ -1,4 +1,4 @@
-package app.linkfix;
+package com.fpopic.linkfix;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -24,7 +24,7 @@ public class Forward extends Activity {
                 Toast.makeText(this, "Could not open Chrome", Toast.LENGTH_LONG).show();
             }
         } else {
-            Toast.makeText(this, "Set this app as your default browser in Settings", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Links open in Chrome while this app is your default browser", Toast.LENGTH_LONG).show();
         }
         finish();
     }

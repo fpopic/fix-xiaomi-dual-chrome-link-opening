@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -19,10 +20,37 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      # Pull requests from forks get no secrets, so they are signed with a throwaway key.
+      - name: Restore release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          elif [ "$GITHUB_REF_TYPE" = tag ]; then
+            echo "A release needs the KEYSTORE_BASE64 secret" >&2; exit 1
+          fi
       - run: ./build.sh
-      - run: sha256sum build/link-to-chrome.apk
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       - uses: actions/upload-artifact@v7
         with:
           name: link-to-chrome
           path: build/link-to-chrome.apk
           if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: link-to-chrome
+      - run: gh release create "$GITHUB_REF_NAME" link-to-chrome.apk --verify-tag --title "Link to Chrome $GITHUB_REF_NAME" --notes "SHA-256 $(sha256sum link-to-chrome.apk)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

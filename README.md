@@ -23,19 +23,19 @@ The first time, HyperOS may show an "Open with" window with the dual Chrome (sma
 
 <img src="docs/open-with.png" width="467" alt="Open with window showing Chrome with an orange dual-app badge, Link to Chrome, and Remember my choice ticked">
 
-The app has no permissions and no internet access, and it stores nothing. It needs no root, Shizuku or debugging. All of its code is in [Forward.java](src/app/linkfix/Forward.java).
+The app has no permissions and no internet access, and it stores nothing. It needs no root, Shizuku or debugging. All of its code is in [Forward.java](src/com/fpopic/linkfix/Forward.java).
 
 ## Install
 
-1. Download [link-to-chrome.apk](link-to-chrome.apk) on the phone and open it.
+1. Download **link-to-chrome.apk** from the [latest release](https://github.com/fpopic/fix-xiaomi-dual-chrome-link-opening/releases/latest) on the phone and open it.
 2. Allow installing from that app if asked. Xiaomi may warn about an unknown developer.
 3. In **Settings > Apps**, open the default apps page and set **Browser** to **Link to Chrome**.
 4. Turn the permission to install unknown apps off again.
 
-SHA-256 of the APK:
+Every release is signed with the same key, so new versions install over old ones. SHA-256 fingerprint of the signing certificate:
 
 ```
-b311d02bc7ea459309f25d23c69417f782d6ecb48fb0ef4a466b4e735f27c2b3
+441d20f9f3f6dbf5c21859261bdfbabd2461d4960c24f4caed5b024227cc4a66
 ```
 
 ## Undo
@@ -50,7 +50,7 @@ Redmi Note 12 Pro+ 5G (22101316UG), Android 14, HyperOS OS2.0.17.0.UMOEUXM, with
 
 ## Build
 
-GitHub Actions builds the APK on every push to `main`. To get it, open the **Actions** tab, choose the latest **Build APK** run and download **link-to-chrome** under **Artifacts** (a zip file with the APK inside). You can also start a build there with **Run workflow**.
+GitHub Actions builds the APK on every push to `main` and signs it with the release key. Pushing a version tag such as `v1.1` also publishes it as a [release](https://github.com/fpopic/fix-xiaomi-dual-chrome-link-opening/releases/latest). Raise `versionCode` and `versionName` in [AndroidManifest.xml](AndroidManifest.xml) first.
 
 To build locally, you need a JDK and the Android SDK (a platform and build-tools):
 
@@ -58,4 +58,8 @@ To build locally, you need a JDK and the Android SDK (a platform and build-tools
 ANDROID_HOME=/path/to/sdk ./build.sh
 ```
 
-**Signatures differ:** each GitHub build is signed with a new throwaway key, so it can't update an installed copy. Uninstall Link to Chrome first, then install the new build and set it as the default browser again. The [link-to-chrome.apk](link-to-chrome.apk) in this repo was built separately, so its checksum differs too.
+A local build is signed with a throwaway key, so uninstall the released app before installing it.
+
+## License
+
+[MIT](LICENSE)
